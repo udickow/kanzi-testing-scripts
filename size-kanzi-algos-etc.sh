@@ -164,7 +164,7 @@ done | parallel -j$NJOBS 'printf "%9d kanzi {=uq=}\n" $(kanzi -c -j 1 {=uq=} -i 
 
 # kanzi with one transform (including NONE) and one entropy coding, testing NJOBS in parallel, forcing blocksize 64 MiB
 #   (for 2+ transforms we will drop the last 2 in trans_list and reorder the rest)
-trans_list="NONE PACK BWT BWTS LZF LZ LZX LZP LZPX ROLZ ROLZX RLT ZRLT MTFT RANK SRT TEXT EXE MM UTF DNA"
+trans_list="NONE PACK BWT BWTS LZF LZ LZX LZP LZPX ROLZ ROLZX RLT ZRLT FRZRLT MTFT RANK SRT TEXT EXE MM UTF DNA"
 entropy_list="NONE HUFFMAN HUFFMAN1 ANS0 ANS1 RANGE FPAQ CM TPAQ TPAQX"
 for t1 in $trans_list; do
     for e in $entropy_list; do
@@ -172,7 +172,7 @@ for t1 in $trans_list; do
     done
 done | parallel -j$NJOBS 'printf "%9d kanzi {=uq=}\n" $(kanzi -c -j 1 {=uq=} -i "$ifile" -o stdout|wc -c)'
 
-trans_list="TEXT RLT PACK ZRLT BWTS BWT LZP LZPX LZF LZ LZX ROLZ ROLZX MTFT SRT RANK EXE MM"
+trans_list="TEXT RLT PACK ZRLT BWTS BWT LZP LZPX LZF LZ LZX ROLZ ROLZX FRZRLT SRT RANK MTFT EXE MM"
 
 # kanzi with two non-null transforms and one entropy coding, testing NJOBS in parallel, forcing blocksize 64 MiB
 for t1 in $trans_list; do

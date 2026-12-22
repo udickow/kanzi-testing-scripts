@@ -414,7 +414,7 @@ main() {
         printf "\n%s\n" "# KANZI Parallel Tests - Single Transform + Entropy"
 
         # Single transform tests
-        local trans_list="NONE PACK BWT BWTS LZF LZ LZX LZP LZPX ROLZ ROLZX RLT ZRLT MTFT RANK SRT TEXT EXE MM UTF DNA"
+        local trans_list="NONE PACK BWT BWTS LZF LZ LZX LZP LZPX ROLZ ROLZX RLT ZRLT FRZRLT MTFT RANK SRT TEXT EXE MM UTF DNA"
         local entropy_list="NONE HUFFMAN HUFFMAN1 ANS0 ANS1 RANGE FPAQ CM TPAQ TPAQX"
         local single_transform_tests=()
 
@@ -431,7 +431,7 @@ main() {
         printf "\n%s\n" "# KANZI Parallel Tests - Two Transform Combinations"
 
         # Two transform tests (optimized list)
-        local opt_trans_list="TEXT RLT PACK ZRLT BWTS BWT LZP LZPX LZF LZ LZX ROLZ ROLZX MTFT SRT RANK EXE MM"
+        local opt_trans_list="TEXT RLT PACK ZRLT BWTS BWT LZP LZPX LZF LZ LZX ROLZ ROLZX FRZRLT SRT RANK MTFT EXE MM"
         local two_transform_tests=()
 
         for t1 in $opt_trans_list; do

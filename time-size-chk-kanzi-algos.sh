@@ -80,7 +80,7 @@ do_test () {
 }
 
 # All valid transforms and entropy codecs, respectively, as of kanzi 2.4.0-2.6.0 -- plus new added after 2.6.0
-trans_list="NONE PACK BWT BWTS LZF LZ LZX LZP LZPX ROLZ ROLZX RLT ZRLT MTFT RANK SRT TEXT EXE MM UTF DNA"
+trans_list="NONE PACK BWT BWTS LZF LZ LZX LZP LZPX ROLZ ROLZX RLT ZRLT FRZRLT MTFT RANK SRT TEXT EXE MM UTF DNA"
 entropy_list="HUFFMAN HUFFMAN1 ANS0 ANS1 RANGE FPAQ CM TPAQ TPAQX"
 
 # Using default blocksize (4m as of 2.4.0) for the transform tests
